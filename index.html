@@ -220,6 +220,10 @@
                     <div class="loading-spinner mb-3"></div>
                     <div>Inicializando Viso UI...</div>
                     <div id="loadingProgress" class="text-sm text-gray-400 mt-2"></div>
+                    <div id="loadingBar" role="progressbar" aria-label="Download dos dados" aria-valuemin="0" aria-valuemax="100"
+                         style="width: min(280px, 70vw); height: 4px; margin-top: 12px; border-radius: 2px; background: #374151; overflow: hidden;">
+                        <div id="loadingBarFill" style="height: 100%; width: 0%; background: #FFC000; transition: width 120ms linear;"></div>
+                    </div>
                 </div>
                 
                 <!-- Zoom controls -->

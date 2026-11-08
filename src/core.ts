@@ -123,10 +123,11 @@ class DuckDBManager {
         throw new Error(`HTTP ${response.status}: ${response.statusText}`);
       }
 
-      const arrayBuffer = await response.arrayBuffer();
+      const bytes = await this.readWithProgress(response);
+      this.reportParquetProgress(bytes.length, bytes.length, 'processando');
       this.updateConnectionStatus('connecting', 'Processando dados...');
 
-      await this.db!.registerFileBuffer('despesas.parquet', new Uint8Array(arrayBuffer));
+      await this.db!.registerFileBuffer('despesas.parquet', bytes);
 
       await this.conn!.query(`
         CREATE OR REPLACE VIEW despesas AS
@@ -136,6 +137,7 @@ class DuckDBManager {
       const countResult = await this.conn!.query('SELECT COUNT(*) as total FROM despesas');
       const totalRecords = countResult.toArray()[0]['total'] as number;
 
+      this.reportParquetProgress(bytes.length, bytes.length, 'pronto');
       this.updateConnectionStatus('connected', `✅ despesas • ${FormatUtils.formatNumberAbbreviated(totalRecords)} records`);
       return totalRecords;
     } catch (error) {
@@ -143,6 +145,38 @@ class DuckDBManager {
       this.updateConnectionStatus('error', 'Erro ao carregar dados');
       throw error;
     }
+  }
+
+  // Lê o corpo em pedaços para mostrar o progresso do download no carregamento inicial.
+  // Sem Content-Length (ou sem streams) cai no arrayBuffer() de sempre, só sem porcentagem.
+  private async readWithProgress(response: Response): Promise<Uint8Array> {
+    const total = Number(response.headers.get('Content-Length')) || 0;
+    if (!response.body || typeof response.body.getReader !== 'function') {
+      this.reportParquetProgress(0, total, 'baixando');
+      return new Uint8Array(await response.arrayBuffer());
+    }
+    const reader = response.body.getReader();
+    const chunks: Uint8Array[] = [];
+    let loaded = 0;
+    this.reportParquetProgress(0, total, 'baixando');
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      chunks.push(value);
+      loaded += value.length;
+      this.reportParquetProgress(loaded, total, 'baixando');
+    }
+    const bytes = new Uint8Array(loaded);
+    let offset = 0;
+    for (const c of chunks) {
+      bytes.set(c, offset);
+      offset += c.length;
+    }
+    return bytes;
+  }
+
+  private reportParquetProgress(loaded: number, total: number, phase: 'baixando' | 'processando' | 'pronto'): void {
+    window.dispatchEvent(new CustomEvent('viso:parquet-progress', { detail: { loaded, total, phase } }));
   }
 
   async checkConnectionHealth(): Promise<boolean> {

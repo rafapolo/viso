@@ -506,8 +506,30 @@ async function loadData(): Promise<void> {
     if (progressEl) progressEl.textContent = 'Inicializando DuckDB...';
     await window.duckdbAPI.initDuckDB();
 
-    if (progressEl) progressEl.textContent = 'Carregando arquivo parquet...';
-    await window.duckdbAPI.loadParquetData();
+    if (progressEl) progressEl.textContent = 'Baixando dados...';
+    const barEl = document.getElementById('loadingBar');
+    const fillEl = document.getElementById('loadingBarFill');
+    const mb = (n: number) => (n / 1048576).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    const onProgress = (ev: Event) => {
+      const { loaded, total, phase } = (ev as CustomEvent<{ loaded: number; total: number; phase: string }>).detail;
+      const pct = total ? Math.min(100, Math.round((loaded / total) * 100)) : null;
+      if (fillEl) fillEl.style.width = pct === null ? '100%' : `${pct}%`;
+      if (barEl && pct !== null) barEl.setAttribute('aria-valuenow', String(pct));
+      if (!progressEl) return;
+      if (phase === 'baixando') {
+        progressEl.textContent = total
+          ? `Baixando dados... ${mb(loaded)} de ${mb(total)} MB (${pct}%)`
+          : `Baixando dados... ${mb(loaded)} MB`;
+      } else if (phase === 'processando') {
+        progressEl.textContent = 'Processando dados...';
+      }
+    };
+    window.addEventListener('viso:parquet-progress', onProgress);
+    try {
+      await window.duckdbAPI.loadParquetData();
+    } finally {
+      window.removeEventListener('viso:parquet-progress', onProgress);
+    }
 
     if (progressEl) progressEl.textContent = 'Configurando filtros...';
     await populateFilters();

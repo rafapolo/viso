@@ -28,6 +28,15 @@ jobs:
       env:
         NODE_ENV: production
 
+    - name: Check parquet size (max 15 MB)
+      run: |
+        bytes=$(wc -c < public/despesas.parquet)
+        echo "public/despesas.parquet: $bytes bytes"
+        if [ "$bytes" -gt $((15 * 1024 * 1024)) ]; then
+          echo "::error::public/despesas.parquet passa de 15 MB — regerar com scripts/gera_despesas.sh e um recorte menor"
+          exit 1
+        fi
+
     - name: Check bundle sizes
       run: |
         echo "📦 Bundle Analysis:"
