@@ -14,18 +14,17 @@
     "resolveJsonModule": true,
     "isolatedModules": true,
     "jsx": "preserve",
-    "baseUrl": ".",
     "paths": {
-      "@/*": ["src/*"],
-      "@shared/*": ["src/shared/*"],
-      "@apps/*": ["src/apps/*"],
-      "@db/*": ["src/db/*"],
-      "@index/*": ["src/index/*"],
-      "@features/*": ["src/features/*"],
-      "@utils/*": ["src/utils/*"]
+      "@/*": ["./src/*"],
+      "@shared/*": ["./src/shared/*"],
+      "@apps/*": ["./src/apps/*"],
+      "@db/*": ["./src/db/*"],
+      "@index/*": ["./src/index/*"],
+      "@features/*": ["./src/features/*"],
+      "@utils/*": ["./src/utils/*"]
     },
     "types": ["node"]
   },
-  "include": ["src/**/*"],
+  "include": ["./src/**/*"],
   "exclude": ["node_modules", "dist", "vendor"]
 }
