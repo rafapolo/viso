@@ -22,7 +22,10 @@ export default defineConfig(({ command, mode }) => ({
       ]
     }),
     // Monaco Editor plugin
-    monacoEditorPlugin.default({}),
+    monacoEditorPlugin.default({
+      // Emit workers at <outDir>/monacoeditorwork so they resolve under the base path
+      customDistPath: (root, outDir) => resolve(root, outDir, 'monacoeditorwork')
+    }),
     // SPA routing plugin
     {
       name: 'spa-fallback',
