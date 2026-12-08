@@ -19,7 +19,7 @@ declare module 'd3-sankey' {
     [key: string]: unknown;
   }
 
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+   
   export interface SankeyLink<N = object, L = object> {
     source: N | number | string;
     target: N | number | string;

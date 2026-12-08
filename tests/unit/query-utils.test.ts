@@ -8,7 +8,6 @@ jest.mock('../../src/utils/query-utils.js', () => ({
   },
 }));
 
-// eslint-disable-next-line @typescript-eslint/no-var-requires
 const { QueryUtils } = require('../../src/utils/query-utils.js');
 
 const mockDuckDBManager = {
