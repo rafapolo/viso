@@ -67,38 +67,42 @@ export default defineConfig(({ command, mode }) => ({
     // Chunk splitting for better caching
     rollupOptions: {
       input: {
-        main: resolve(__dirname, 'index.html'),
-        db: resolve(__dirname, 'db.html')
+        main: resolve(import.meta.dirname, 'index.html'),
+        db: resolve(import.meta.dirname, 'db.html')
       },
       output: {
-        manualChunks: {
-          // Vendor libraries (now bundled from vendor/ directory) - Monaco handled by plugin
-          
-          // Application modules
-          shared: [
-            'src/core/config.js',
-            'src/shared/dom-utils.js',
-            'src/shared/api-utils.js',
-            'src/shared/error-handler.js',
-            'src/shared/app-config.js',
-            'src/shared/performance-utils.js',
-            'src/shared/security-utils.js',
-            'src/shared/formatters.js',
-            'src/shared/color-utils.js',
-            'src/shared/data-utils.js',
-            'src/shared/state-manager.js',
-            'src/shared/ui-utils.js'
-          ],
-          utils: [
-            'src/utils/query-builder.js',
-            'src/utils/query-utils.js'
-          ],
-          apps: [
-            'src/apps/graph-app.js',
-            'src/apps/db-app.js'
-          ]
+        manualChunks(id) {
+          // Application modules (Monaco handled by plugin)
+          const chunks = {
+            shared: [
+              'src/core/config.js',
+              'src/shared/dom-utils.js',
+              'src/shared/api-utils.js',
+              'src/shared/error-handler.js',
+              'src/shared/app-config.js',
+              'src/shared/performance-utils.js',
+              'src/shared/security-utils.js',
+              'src/shared/formatters.js',
+              'src/shared/color-utils.js',
+              'src/shared/data-utils.js',
+              'src/shared/state-manager.js',
+              'src/shared/ui-utils.js'
+            ],
+            utils: [
+              'src/utils/query-builder.js',
+              'src/utils/query-utils.js'
+            ],
+            apps: [
+              'src/apps/graph-app.js',
+              'src/apps/db-app.js'
+            ]
+          };
+          const normalized = id.split('?')[0].replace(/\\/g, '/');
+          for (const [name, files] of Object.entries(chunks)) {
+            if (files.some((f) => normalized.endsWith('/' + f))) return name;
+          }
         },
-        
+
         // Clean file naming
         chunkFileNames: 'js/[name]-[hash].js',
         entryFileNames: 'js/[name]-[hash].js',
@@ -152,15 +156,15 @@ export default defineConfig(({ command, mode }) => ({
   // Path resolution
   resolve: {
     alias: {
-      '@': resolve(__dirname, 'src'),
-      '@shared': resolve(__dirname, 'src/shared'),
-      '@apps': resolve(__dirname, 'src/apps'),
-      '@db': resolve(__dirname, 'src/db'),
-      '@index': resolve(__dirname, 'src/index'),
-      '@features': resolve(__dirname, 'src/features'),
-      '@utils': resolve(__dirname, 'src/utils'),
-      '@tests': resolve(__dirname, 'tests'),
-      'apache-arrow': resolve(__dirname, 'node_modules/apache-arrow')
+      '@': resolve(import.meta.dirname, 'src'),
+      '@shared': resolve(import.meta.dirname, 'src/shared'),
+      '@apps': resolve(import.meta.dirname, 'src/apps'),
+      '@db': resolve(import.meta.dirname, 'src/db'),
+      '@index': resolve(import.meta.dirname, 'src/index'),
+      '@features': resolve(import.meta.dirname, 'src/features'),
+      '@utils': resolve(import.meta.dirname, 'src/utils'),
+      '@tests': resolve(import.meta.dirname, 'tests'),
+      'apache-arrow': resolve(import.meta.dirname, 'node_modules/apache-arrow')
     }
   },
   
