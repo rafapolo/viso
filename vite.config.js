@@ -16,7 +16,8 @@ export default defineConfig(({ command, mode }) => ({
       targets: [
         {
           src: 'vendor/**/*',
-          dest: 'vendor'
+          dest: 'vendor',
+          rename: { stripBase: 1 }
         }
       ]
     }),
