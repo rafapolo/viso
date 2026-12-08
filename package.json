@@ -34,7 +34,7 @@
     "security:fix": "npm audit fix",
     "validate": "npm run lint:check && npm run format:check && npm run type-check && npm run test:all",
     "precommit": "npm run format && npm run lint && npm run test",
-    "prepare": "husky install || true",
+    "prepare": "husky",
     "postinstall": "npm run security:audit || true"
   },
   "dependencies": {
@@ -60,7 +60,7 @@
     "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-jest": "^29.17.2",
     "globals": "^17.15.0",
-    "husky": "^8.0.3",
+    "husky": "^9.1.7",
     "jest": "^30.5.2",
     "jest-environment-jsdom": "^30.5.2",
     "prettier": "^3.1.1",
