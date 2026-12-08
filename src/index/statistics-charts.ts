@@ -230,7 +230,7 @@ class StatisticsCharts {
 
         return `
           <div class="flex items-center gap-2 py-1" title="${category}">
-            <div class="w-3 h-3 rounded-full flex-shrink-0" style="background-color: ${color}"></div>
+            <div class="w-3 h-3 rounded-full shrink-0" style="background-color: ${color}"></div>
             <div class="flex-1 min-w-0">
               <div class="text-xs font-medium truncate">${category}</div>
               <div class="text-xs text-gray-500">${formatCurrency(value)} (${percentage}%)</div>

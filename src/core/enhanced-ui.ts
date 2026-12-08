@@ -68,16 +68,16 @@ export class StorageManagementUI {
                 <div class="bg-blue-50 rounded-lg p-4">
                   <h3 class="font-semibold mb-3">Storage Usage</h3>
                   <div id="storageStats" class="grid grid-cols-2 md:grid-cols-4 gap-4">
-                    <div class="stat-card bg-white p-3 rounded"><div class="text-sm text-gray-600">Total</div><div class="stat-value font-bold text-blue-600">-</div></div>
-                    <div class="stat-card bg-white p-3 rounded"><div class="text-sm text-gray-600">Datasets</div><div class="stat-value font-bold text-green-600">-</div></div>
-                    <div class="stat-card bg-white p-3 rounded"><div class="text-sm text-gray-600">Cache</div><div class="stat-value font-bold text-orange-600">-</div></div>
-                    <div class="stat-card bg-white p-3 rounded"><div class="text-sm text-gray-600">Temporary</div><div class="stat-value font-bold text-gray-600">-</div></div>
+                    <div class="stat-card bg-white p-3 rounded-sm"><div class="text-sm text-gray-600">Total</div><div class="stat-value font-bold text-blue-600">-</div></div>
+                    <div class="stat-card bg-white p-3 rounded-sm"><div class="text-sm text-gray-600">Datasets</div><div class="stat-value font-bold text-green-600">-</div></div>
+                    <div class="stat-card bg-white p-3 rounded-sm"><div class="text-sm text-gray-600">Cache</div><div class="stat-value font-bold text-orange-600">-</div></div>
+                    <div class="stat-card bg-white p-3 rounded-sm"><div class="text-sm text-gray-600">Temporary</div><div class="stat-value font-bold text-gray-600">-</div></div>
                   </div>
                 </div>
                 <div class="bg-green-50 rounded-lg p-4">
                   <div class="flex justify-between items-center mb-3">
                     <h3 class="font-semibold">Datasets</h3>
-                    <button id="refreshData" class="bg-green-600 text-white px-3 py-1 rounded text-sm hover:bg-green-700">Refresh Data</button>
+                    <button id="refreshData" class="bg-green-600 text-white px-3 py-1 rounded-sm text-sm hover:bg-green-700">Refresh Data</button>
                   </div>
                   <div id="datasetList" class="space-y-2"></div>
                 </div>
@@ -85,35 +85,35 @@ export class StorageManagementUI {
                   <div class="flex justify-between items-center mb-3">
                     <h3 class="font-semibold">Cache</h3>
                     <div class="space-x-2">
-                      <button id="clearQueryCache" class="bg-orange-600 text-white px-3 py-1 rounded text-sm hover:bg-orange-700">Clear Query Cache</button>
-                      <button id="clearExpiredCache" class="bg-yellow-600 text-white px-3 py-1 rounded text-sm hover:bg-yellow-700">Clear Expired</button>
+                      <button id="clearQueryCache" class="bg-orange-600 text-white px-3 py-1 rounded-sm text-sm hover:bg-orange-700">Clear Query Cache</button>
+                      <button id="clearExpiredCache" class="bg-yellow-600 text-white px-3 py-1 rounded-sm text-sm hover:bg-yellow-700">Clear Expired</button>
                     </div>
                   </div>
                   <div id="cacheStats" class="grid grid-cols-2 md:grid-cols-4 gap-4">
-                    <div class="stat-card bg-white p-3 rounded"><div class="text-sm text-gray-600">Hit Rate</div><div class="stat-value font-bold text-green-600">-</div></div>
-                    <div class="stat-card bg-white p-3 rounded"><div class="text-sm text-gray-600">Entries</div><div class="stat-value font-bold text-blue-600">-</div></div>
-                    <div class="stat-card bg-white p-3 rounded"><div class="text-sm text-gray-600">Memory</div><div class="stat-value font-bold text-orange-600">-</div></div>
-                    <div class="stat-card bg-white p-3 rounded"><div class="text-sm text-gray-600">Size</div><div class="stat-value font-bold text-gray-600">-</div></div>
+                    <div class="stat-card bg-white p-3 rounded-sm"><div class="text-sm text-gray-600">Hit Rate</div><div class="stat-value font-bold text-green-600">-</div></div>
+                    <div class="stat-card bg-white p-3 rounded-sm"><div class="text-sm text-gray-600">Entries</div><div class="stat-value font-bold text-blue-600">-</div></div>
+                    <div class="stat-card bg-white p-3 rounded-sm"><div class="text-sm text-gray-600">Memory</div><div class="stat-value font-bold text-orange-600">-</div></div>
+                    <div class="stat-card bg-white p-3 rounded-sm"><div class="text-sm text-gray-600">Size</div><div class="stat-value font-bold text-gray-600">-</div></div>
                   </div>
                 </div>
                 <div class="bg-purple-50 rounded-lg p-4">
                   <div class="flex justify-between items-center mb-3">
                     <h3 class="font-semibold">Background Tasks</h3>
                     <div class="space-x-2">
-                      <button id="syncNow" class="bg-purple-600 text-white px-3 py-1 rounded text-sm hover:bg-purple-700">Sync Now</button>
-                      <button id="clearCompleted" class="bg-gray-600 text-white px-3 py-1 rounded text-sm hover:bg-gray-700">Clear Completed</button>
+                      <button id="syncNow" class="bg-purple-600 text-white px-3 py-1 rounded-sm text-sm hover:bg-purple-700">Sync Now</button>
+                      <button id="clearCompleted" class="bg-gray-600 text-white px-3 py-1 rounded-sm text-sm hover:bg-gray-700">Clear Completed</button>
                     </div>
                   </div>
                   <div id="syncStatus" class="grid grid-cols-2 md:grid-cols-4 gap-4">
-                    <div class="stat-card bg-white p-3 rounded"><div class="text-sm text-gray-600">Pending</div><div class="stat-value font-bold text-yellow-600">-</div></div>
-                    <div class="stat-card bg-white p-3 rounded"><div class="text-sm text-gray-600">Processing</div><div class="stat-value font-bold text-blue-600">-</div></div>
-                    <div class="stat-card bg-white p-3 rounded"><div class="text-sm text-gray-600">Completed</div><div class="stat-value font-bold text-green-600">-</div></div>
-                    <div class="stat-card bg-white p-3 rounded"><div class="text-sm text-gray-600">Failed</div><div class="stat-value font-bold text-red-600">-</div></div>
+                    <div class="stat-card bg-white p-3 rounded-sm"><div class="text-sm text-gray-600">Pending</div><div class="stat-value font-bold text-yellow-600">-</div></div>
+                    <div class="stat-card bg-white p-3 rounded-sm"><div class="text-sm text-gray-600">Processing</div><div class="stat-value font-bold text-blue-600">-</div></div>
+                    <div class="stat-card bg-white p-3 rounded-sm"><div class="text-sm text-gray-600">Completed</div><div class="stat-value font-bold text-green-600">-</div></div>
+                    <div class="stat-card bg-white p-3 rounded-sm"><div class="text-sm text-gray-600">Failed</div><div class="stat-value font-bold text-red-600">-</div></div>
                   </div>
                 </div>
                 <div class="bg-red-50 rounded-lg p-4">
                   <h3 class="font-semibold mb-3 text-red-800">Danger Zone</h3>
-                  <button id="clearOfflineData" class="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700">Clear Offline Data</button>
+                  <button id="clearOfflineData" class="bg-red-600 text-white px-4 py-2 rounded-sm hover:bg-red-700">Clear Offline Data</button>
                   <p class="text-sm text-red-600 mt-2">This will remove all cached data and require re-downloading.</p>
                 </div>
                 <div class="bg-gray-50 rounded-lg p-4">
@@ -243,13 +243,13 @@ export class StorageManagementUI {
 
       for (const [name, info] of Object.entries(datasets)) {
         const item = document.createElement('div');
-        item.className = 'dataset-item bg-white p-3 rounded flex justify-between items-center';
+        item.className = 'dataset-item bg-white p-3 rounded-sm flex justify-between items-center';
         item.innerHTML = `
           <div>
             <div class="dataset-name font-medium">${name}</div>
             <div class="text-sm text-gray-600">${this.formatBytes(info.size || 0)} • Last updated: ${new Date(info.lastModified || 0).toLocaleString()}</div>
           </div>
-          <div class="dataset-status px-2 py-1 rounded text-xs ${info.cached ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-800'}">
+          <div class="dataset-status px-2 py-1 rounded-sm text-xs ${info.cached ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-800'}">
             ${info.cached ? '✅ Cached' : '📁 Remote'}
           </div>
         `;

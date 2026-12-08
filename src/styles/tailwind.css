@@ -1,3 +1,38 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+
+@theme {
+  --color-deputy: #3b82f6;
+  --color-supplier: rgb(196, 82, 17);
+
+  --color-duckdb-50: #fffbeb;
+  --color-duckdb-100: #fef3c7;
+  --color-duckdb-200: #fde68a;
+  --color-duckdb-300: #fcd34d;
+  --color-duckdb-400: #fbbf24;
+  --color-duckdb-500: #ffc000;
+  --color-duckdb-600: #d97706;
+  --color-duckdb-700: #b45309;
+  --color-duckdb-800: #92400e;
+  --color-duckdb-900: #78350f;
+
+  --font-sans:
+    Monda, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif;
+}
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+}

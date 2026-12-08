@@ -101,7 +101,7 @@ export class QueryExecutor {
 
     if (resultsContent) {
       const errorHTML = `
-        <div class="bg-red-900/20 border border-red-500 text-red-200 p-3 m-3 rounded">
+        <div class="bg-red-900/20 border border-red-500 text-red-200 p-3 m-3 rounded-sm">
           <strong>Erro:</strong> ${errorMessage}
         </div>
       `;

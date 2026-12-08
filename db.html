@@ -52,11 +52,11 @@
         <!-- Sidebar -->
         <div class="w-80 bg-gray-100 dark:bg-gray-900 border-r border-gray-300 dark:border-gray-700 flex flex-col">
             <div class="p-4 border-b border-gray-300 dark:border-gray-700 flex items-center gap-3">
-                <div class="w-6 h-6 bg-duckdb-500 rounded flex items-center justify-center font-bold text-black text-sm">
+                <div class="w-6 h-6 bg-duckdb-500 rounded-sm flex items-center justify-center font-bold text-black text-sm">
                     🦆
                 </div>
                 <div class="text-base font-semibold">Viso UI</div>
-                <button id="nav-to-index" class="ml-auto px-3 py-1.5 bg-gradient-to-r from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 text-white rounded-lg text-xs font-medium transition-all duration-200 transform hover:scale-105 flex items-center gap-2">
+                <button id="nav-to-index" class="ml-auto px-3 py-1.5 bg-linear-to-r from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 text-white rounded-lg text-xs font-medium transition-all duration-200 transform hover:scale-105 flex items-center gap-2">
                     <span>📊</span>
                     <span>Ver Grafo</span>
                 </button>
@@ -69,7 +69,7 @@
                 <div class="mb-3">
                     <input type="text" id="query-search"
                            placeholder="🔍 Buscar análises..."
-                           class="w-full px-3 py-2 text-xs bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-duckdb-500 focus:border-transparent">
+                           class="w-full px-3 py-2 text-xs bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-md focus:outline-hidden focus:ring-2 focus:ring-duckdb-500 focus:border-transparent">
                 </div>
 
                 <!-- Fluxos Button -->
@@ -1126,10 +1126,10 @@ LIMIT 30" data-id="indice-engajamento-legislativo">
                 </div>
 
                 <div class="flex items-center gap-3">
-                    <button id="share-btn" class="px-3 py-1.5 border border-gray-400 dark:border-gray-600 bg-blue-200 dark:bg-blue-800 text-blue-900 dark:text-blue-100 rounded text-xs hover:bg-blue-300 dark:hover:bg-blue-700 transition-colors flex items-center gap-2" data-action="share">
+                    <button id="share-btn" class="px-3 py-1.5 border border-gray-400 dark:border-gray-600 bg-blue-200 dark:bg-blue-800 text-blue-900 dark:text-blue-100 rounded-sm text-xs hover:bg-blue-300 dark:hover:bg-blue-700 transition-colors flex items-center gap-2" data-action="share">
                         🔗 Compartilhar
                     </button>
-                    <button id="export-btn" class="px-3 py-1.5 border border-gray-400 dark:border-gray-600 bg-gray-200 dark:bg-gray-800 text-gray-900 dark:text-white rounded text-xs hover:bg-gray-300 dark:hover:bg-gray-700 transition-colors disabled:opacity-50 flex items-center gap-2" disabled>
+                    <button id="export-btn" class="px-3 py-1.5 border border-gray-400 dark:border-gray-600 bg-gray-200 dark:bg-gray-800 text-gray-900 dark:text-white rounded-sm text-xs hover:bg-gray-300 dark:hover:bg-gray-700 transition-colors disabled:opacity-50 flex items-center gap-2" disabled>
                         📤 Exportar
                     </button>
                 </div>
@@ -1154,12 +1154,12 @@ LIMIT 30" data-id="indice-engajamento-legislativo">
                         <div id="sankey-container" class="flex-1 overflow-auto min-w-0 w-full hidden">
                             <div class="p-4">
                                 <div id="sankey-loading" class="text-center py-8 text-gray-500 dark:text-gray-400">Carregando dados...</div>
-                                <svg id="sankey" width="100%" height="600" class="border border-gray-300 dark:border-gray-600 rounded"></svg>
+                                <svg id="sankey" width="100%" height="600" class="border border-gray-300 dark:border-gray-600 rounded-sm"></svg>
                             </div>
                         </div>
 
                         <!-- Pagination Controls -->
-                        <div id="pagination-container" class="border-t border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 px-4 py-3 hidden flex-shrink-0 min-w-0">
+                        <div id="pagination-container" class="border-t border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 px-4 py-3 hidden shrink-0 min-w-0">
                             <div class="flex items-center justify-between">
                                 <div class="flex-1 flex justify-between sm:hidden">
                                     <button id="pagination-prev-mobile" class="relative inline-flex items-center px-4 py-2 border border-gray-300 dark:border-gray-600 text-sm font-medium rounded-md text-gray-700 dark:text-gray-200 bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700 disabled:opacity-50 disabled:cursor-not-allowed">
@@ -1182,7 +1182,7 @@ LIMIT 30" data-id="indice-engajamento-legislativo">
                                         </p>
                                     </div>
                                     <div>
-                                        <nav class="relative z-0 inline-flex rounded-md shadow-sm -space-x-px" id="pagination-nav">
+                                        <nav class="relative z-0 inline-flex rounded-md shadow-xs -space-x-px" id="pagination-nav">
                                             <!-- Pagination buttons will be generated here -->
                                         </nav>
                                     </div>
@@ -1196,13 +1196,13 @@ LIMIT 30" data-id="indice-engajamento-legislativo">
 
                 <div class="editor-container h-80 border-b border-gray-300 dark:border-gray-700 min-w-0 w-full">
                     <div class="h-10 bg-gray-50 dark:bg-gray-900 border-b border-gray-300 dark:border-gray-700 flex items-center px-3 gap-2">
-                        <button id="run-query-btn" class="px-3 py-1.5 bg-duckdb-500 text-black rounded text-xs hover:bg-duckdb-600 transition-colors disabled:opacity-50 flex items-center gap-1.5" disabled>
+                        <button id="run-query-btn" class="px-3 py-1.5 bg-duckdb-500 text-black rounded-sm text-xs hover:bg-duckdb-600 transition-colors disabled:opacity-50 flex items-center gap-1.5" disabled>
                             ▶️
                         </button>
-                        <button id="clear-btn" class="px-3 py-1.5 border border-gray-400 dark:border-gray-600 bg-gray-200 dark:bg-gray-800 text-gray-900 dark:text-white rounded text-xs hover:bg-gray-300 dark:hover:bg-gray-700 transition-colors flex items-center gap-1.5">
+                        <button id="clear-btn" class="px-3 py-1.5 border border-gray-400 dark:border-gray-600 bg-gray-200 dark:bg-gray-800 text-gray-900 dark:text-white rounded-sm text-xs hover:bg-gray-300 dark:hover:bg-gray-700 transition-colors flex items-center gap-1.5">
                             🗑️
                         </button>
-                        <button id="query-panel-toggle" class="p-1 rounded hover:bg-gray-200 dark:hover:bg-gray-800 text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200" title="Recolher painel de consulta">
+                        <button id="query-panel-toggle" class="p-1 rounded-sm hover:bg-gray-200 dark:hover:bg-gray-800 text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200" title="Recolher painel de consulta">
                             <svg class="w-4 h-4 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
                             </svg>
@@ -1230,7 +1230,7 @@ LIMIT 30" data-id="indice-engajamento-legislativo">
                         <span>🗄️</span>
                         <span id="panel-title">Database</span>
                     </div>
-                    <button id="panel-toggle" class="p-1 rounded hover:bg-gray-200 dark:hover:bg-gray-800 text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200" title="Recolher painel">
+                    <button id="panel-toggle" class="p-1 rounded-sm hover:bg-gray-200 dark:hover:bg-gray-800 text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200" title="Recolher painel">
                         <svg class="w-4 h-4 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
                         </svg>

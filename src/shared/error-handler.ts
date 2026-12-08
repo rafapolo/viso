@@ -152,7 +152,7 @@ export class ErrorHandler {
     const config = typeConfig[type] ?? typeConfig.error;
 
     return `
-      <div class="${config.bgClass} border ${config.borderClass} ${config.textClass} p-3 m-3 rounded relative">
+      <div class="${config.bgClass} border ${config.borderClass} ${config.textClass} p-3 m-3 rounded-sm relative">
         <div class="flex items-start gap-2">
           <span class="text-lg">${config.icon}</span>
           <div class="flex-1">
@@ -163,7 +163,7 @@ export class ErrorHandler {
                 ? `
               <button
                 onclick="${retryAction}"
-                class="mt-2 px-3 py-1 bg-blue-600 hover:bg-blue-700 text-white text-xs rounded transition-colors"
+                class="mt-2 px-3 py-1 bg-blue-600 hover:bg-blue-700 text-white text-xs rounded-sm transition-colors"
               >
                 🔄 Try Again
               </button>

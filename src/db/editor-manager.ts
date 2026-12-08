@@ -183,7 +183,7 @@ export class EditorManager {
         case 'focus':
           this.editor.onDidFocusEditorText(handler as () => void);
           break;
-        case 'blur':
+        case 'blur-sm':
           this.editor.onDidBlurEditorText(handler as () => void);
           break;
       }

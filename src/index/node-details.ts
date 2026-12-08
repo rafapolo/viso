@@ -193,7 +193,7 @@ export class NodeDetails {
       </div>
       <div class="flex-1 flex flex-col min-h-0">
         <div class="mb-3">
-          <div class="bg-gray-800 rounded p-3">
+          <div class="bg-gray-800 rounded-sm p-3">
             <canvas id="timeSeriesChart" width="280" height="120" class="w-full"></canvas>
           </div>
         </div>
@@ -224,7 +224,7 @@ export class NodeDetails {
       </div>
       <div class="flex-1 flex flex-col min-h-0">
         <div class="mb-3">
-          <div class="bg-gray-800 rounded p-3">
+          <div class="bg-gray-800 rounded-sm p-3">
             <canvas id="timeSeriesChart" width="280" height="120" class="w-full"></canvas>
           </div>
         </div>
@@ -284,7 +284,7 @@ export class NodeDetails {
       const colorIndex = Math.abs(hashCode(categoria)) % colors.length;
       const color = colors[colorIndex];
 
-      return `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded font-light ${color.bg} ${color.text}" style="font-size: 8px;" title="${categoria}"><span class="w-1 h-1 rounded-full bg-current"></span>${categoria}</span>`;
+      return `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-sm font-light ${color.bg} ${color.text}" style="font-size: 8px;" title="${categoria}"><span class="w-1 h-1 rounded-full bg-current"></span>${categoria}</span>`;
     };
 
     const calendarIcon = `<svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
@@ -294,7 +294,7 @@ export class NodeDetails {
     if (linkType === 'supplier') {
       const entityName = (item.fornecedor ?? '').replace(/'/g, "\\'");
       return `
-        <div class="transaction-card bg-gray-800/50 backdrop-blur-sm border border-gray-600/30 rounded-lg p-3 hover:bg-gray-700/70 hover:border-gray-500/50 transition-all duration-200 cursor-pointer shadow-sm hover:shadow-md border-l-4 border-l-supplier" onclick="highlightNodeInVisualization('${entityName}', 'fornecedor')">
+        <div class="transaction-card bg-gray-800/50 backdrop-blur-xs border border-gray-600/30 rounded-lg p-3 hover:bg-gray-700/70 hover:border-gray-500/50 transition-all duration-200 cursor-pointer shadow-xs hover:shadow-md border-l-4 border-l-supplier" onclick="highlightNodeInVisualization('${entityName}', 'fornecedor')">
           <div class="flex items-center gap-2 mb-2">
             <div class="font-semibold text-supplier text-sm truncate flex-1" title="${item.fornecedor}">→ ${item.fornecedor}</div>
           </div>
@@ -313,7 +313,7 @@ export class NodeDetails {
     } else {
       const entityName = (item.nome_parlamentar ?? '').replace(/'/g, "\\'");
       return `
-        <div class="transaction-card bg-gray-800/50 backdrop-blur-sm border border-gray-600/30 rounded-lg p-3 hover:bg-gray-700/70 hover:border-gray-500/50 transition-all duration-200 cursor-pointer shadow-sm hover:shadow-md border-l-4 border-l-deputy" onclick="highlightNodeInVisualization('${entityName}', 'deputado')">
+        <div class="transaction-card bg-gray-800/50 backdrop-blur-xs border border-gray-600/30 rounded-lg p-3 hover:bg-gray-700/70 hover:border-gray-500/50 transition-all duration-200 cursor-pointer shadow-xs hover:shadow-md border-l-4 border-l-deputy" onclick="highlightNodeInVisualization('${entityName}', 'deputado')">
           <div class="flex items-center gap-2 mb-2">
             <div class="font-semibold text-deputy text-sm truncate flex-1">← ${item.nome_parlamentar} ${item.sigla_partido}</div>
           </div>

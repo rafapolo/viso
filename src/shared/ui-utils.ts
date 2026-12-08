@@ -321,7 +321,7 @@ export class UIComponents {
         const buttons: string[] = [];
         buttons.push(`
           <button data-page="${this.currentPage - 1}"
-            class="px-3 py-2 text-sm bg-gray-700 text-white rounded hover:bg-gray-600 disabled:opacity-50"
+            class="px-3 py-2 text-sm bg-gray-700 text-white rounded-sm hover:bg-gray-600 disabled:opacity-50"
             ${this.currentPage === 1 ? 'disabled' : ''}>← Anterior</button>
         `);
 
@@ -345,7 +345,7 @@ export class UIComponents {
 
         buttons.push(`
           <button data-page="${this.currentPage + 1}"
-            class="px-3 py-2 text-sm bg-gray-700 text-white rounded hover:bg-gray-600 disabled:opacity-50"
+            class="px-3 py-2 text-sm bg-gray-700 text-white rounded-sm hover:bg-gray-600 disabled:opacity-50"
             ${this.currentPage === this.totalPages ? 'disabled' : ''}>Próxima →</button>
         `);
 
@@ -356,7 +356,7 @@ export class UIComponents {
         const activeClass = isActive
           ? 'bg-blue-600 text-white'
           : 'bg-gray-700 text-white hover:bg-gray-600';
-        return `<button data-page="${page}" class="px-3 py-2 text-sm ${activeClass} rounded">${page}</button>`;
+        return `<button data-page="${page}" class="px-3 py-2 text-sm ${activeClass} rounded-sm">${page}</button>`;
       },
 
       goToPage(page) {

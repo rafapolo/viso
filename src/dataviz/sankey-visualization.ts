@@ -160,19 +160,19 @@ export class SankeyVisualization {
       containerHTML += `
         <div class="statistics-panel bg-gray-800 p-4 border-b border-gray-700">
           <div class="grid grid-cols-4 gap-4 text-center">
-            <div class="bg-gray-700 rounded p-3">
+            <div class="bg-gray-700 rounded-sm p-3">
               <div class="text-2xl font-bold text-blue-400" id="totalPartidos">-</div>
               <div class="text-xs text-gray-400">Partidos</div>
             </div>
-            <div class="bg-gray-700 rounded p-3">
+            <div class="bg-gray-700 rounded-sm p-3">
               <div class="text-2xl font-bold text-green-400" id="totalCategorias">-</div>
               <div class="text-xs text-gray-400">Categorias</div>
             </div>
-            <div class="bg-gray-700 rounded p-3">
+            <div class="bg-gray-700 rounded-sm p-3">
               <div class="text-2xl font-bold text-yellow-400" id="totalFornecedores">-</div>
               <div class="text-xs text-gray-400">Fornecedores</div>
             </div>
-            <div class="bg-gray-700 rounded p-3">
+            <div class="bg-gray-700 rounded-sm p-3">
               <div class="text-2xl font-bold text-purple-400" id="totalRegistros">-</div>
               <div class="text-xs text-gray-400">Valor Total</div>
             </div>
@@ -197,19 +197,19 @@ export class SankeyVisualization {
       containerHTML += `
         <div id="sankey-hover-panel" class="border-t border-gray-700 bg-gray-800 p-3">
           <div class="stats-grid text-sm" id="hover-panel-content">
-            <div class="bg-gray-200 dark:bg-gray-700 rounded p-2 border-l-2 border-blue-500">
+            <div class="bg-gray-200 dark:bg-gray-700 rounded-sm p-2 border-l-2 border-blue-500">
               <div class="text-xs font-semibold text-blue-400" id="hover-element-name">Passe o mouse sobre elementos</div>
               <div class="text-gray-400 text-2xs" id="hover-element-type">Tipo</div>
             </div>
-            <div class="bg-gray-200 dark:bg-gray-700 rounded p-2 border-l-2 border-green-500">
+            <div class="bg-gray-200 dark:bg-gray-700 rounded-sm p-2 border-l-2 border-green-500">
               <div class="text-xs font-semibold text-green-400" id="hover-element-value">-</div>
               <div class="text-gray-400 text-2xs">Valor</div>
             </div>
-            <div class="bg-gray-200 dark:bg-gray-700 rounded p-2 border-l-2 border-yellow-500">
+            <div class="bg-gray-200 dark:bg-gray-700 rounded-sm p-2 border-l-2 border-yellow-500">
               <div class="text-xs font-semibold text-yellow-400" id="hover-element-transactions">-</div>
               <div class="text-gray-400 text-2xs">Transações</div>
             </div>
-            <div class="bg-gray-200 dark:bg-gray-700 rounded p-2 border-l-2 border-purple-500">
+            <div class="bg-gray-200 dark:bg-gray-700 rounded-sm p-2 border-l-2 border-purple-500">
               <div class="text-xs font-semibold text-purple-400" id="hover-element-extra">-</div>
               <div class="text-gray-400 text-2xs" id="hover-element-extra-label">Info</div>
             </div>
