@@ -97,9 +97,10 @@ export default defineConfig(({ command, mode }) => ({
               'src/apps/db-app.js'
             ]
           };
-          const normalized = id.split('?')[0].replace(/\\/g, '/');
+          // Sources are .ts but the chunk lists use .js names: compare without extension
+          const normalized = id.split('?')[0].replace(/\\/g, '/').replace(/\.[jt]s$/, '');
           for (const [name, files] of Object.entries(chunks)) {
-            if (files.some((f) => normalized.endsWith('/' + f))) return name;
+            if (files.some((f) => normalized.endsWith('/' + f.replace(/\.js$/, '')))) return name;
           }
         },
 
